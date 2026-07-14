@@ -16,7 +16,7 @@ mongoose.connect("mongodb://shaniya:Secure123@ac-4wfxdro-shard-00-00.g3vrd2v.mon
 
 })
 
-const Course=mongoose.model("Courses",new mongoose.Schema(
+const Lab=mongoose.model("Labs",new mongoose.Schema(
     {
         name: String,
         department: String,
@@ -34,9 +34,14 @@ app.get("/test",(request,response) => {
 response.send("hello")
 })
 
+app.get("/view-lab",async(request,response) =>{
+    const labs=await Lab.find()
+    response.json(labs)
+})
+
 
 app.post("/add-lab",async(request,response) => {
-    await  Course.create(request.body)
+    await  Lab.create(request.body)
     response.json({"Status":"Sucess"})
 
 })
